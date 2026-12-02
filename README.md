@@ -23,3 +23,7 @@ Sign a customer into a Next.js App Router application and call its protected API
 | `POST /logout` | Revokes the grant and completes hosted sign-out. |
 
 `npm test` runs synthetic authorization checks without credentials. `npm run build` produces a production build. The example uses SQLite in `.data/` for a single Node process with persistent storage. A multi-instance deployment needs a transactional session store shared by all instances. Put the deployed HTTPS origin, callback, sign-out return and API URL in the corresponding production registration. Configure your proxy to omit authentication request query strings, credentials and cookies from logs.
+
+## Add to an existing application
+
+Copy the login, callback, refresh, logout and signed-out routes from `app/` into your App Router project. Keep `lib/` server-only and install the exact `openid-client` and `server-only` dependencies from package.json. Use the account page and API route as examples for your own protected pages and handlers. Configure the same environment settings on the server and register your deployed URLs. If you already use a session store, preserve the transaction, rotation, expiry and revocation behavior in lib/session.js.
