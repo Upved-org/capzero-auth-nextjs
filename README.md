@@ -10,6 +10,8 @@ Sign a customer into a Next.js App Router application and call its protected API
 4. In **Customers**, invite an inbox you control. Run `npm run dev`. Next.js starts a local HTTPS server. On first use, follow the local development certificate prompt. Open the exact origin `https://localhost:3000`.
 5. Select **Sign in**, enter the invited email and redeem the code. Open **Call the protected API**. Its JSON response contains your customer’s subject ID.
 
+If access was revoked, choose **Sign in again** on the denial page to start a fresh hosted sign-in. A temporary verification outage leaves the existing session available for retry.
+
 **Refresh session** requests a new access token for the same API. **Sign out** disables the app session, revokes the grant and visits the hosted sign-out endpoint. An interrupted revocation stays pending on disk and retries on sign-out or the next sign-in.
 
 ## How the integration works
