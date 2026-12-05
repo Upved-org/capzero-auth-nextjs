@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { authorize } from "../lib/introspection.js";
+import { authorize, inspectAuthorization } from "../lib/introspection.js";
 const settings = {
   issuer: "https://issuer.example",
   endpoint: "https://issuer.example/introspection",
@@ -53,4 +53,13 @@ test("denies a foreign issuer, audience, client, missing subject, expired token 
     }),
     null,
   );
+});
+
+test("sign-in distinguishes a revoked grant from an unavailable verifier", async () => {
+  const inspect = (result) => inspectAuthorization("example", settings, async () => result);
+  assert.deepEqual(await inspect(Response.json(active)), { subject: active.sub });
+  assert.equal(await inspect(Response.json({ active: false })), null);
+  await assert.rejects(inspect(new Response(null, { status: 503 })));
+  await assert.rejects(inspect(Response.json({})));
+  await assert.rejects(inspectAuthorization("example", { ...settings, credentialSecret: "" }));
 });
