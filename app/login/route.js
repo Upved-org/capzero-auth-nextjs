@@ -6,7 +6,6 @@ import {
   pendingRevocations,
   read,
   save,
-  transition,
 } from "../../lib/session.js";
 import { go, localPost, refused } from "../../lib/responses.js";
 import { publicSettings } from "../../lib/settings.js";
@@ -23,8 +22,7 @@ export async function POST(request) {
       return refused(409);
     }
     const { address, transaction } = await begin();
-    if (active && !transition(active.id, "active", "revoking")) return refused(409);
-    await save("starting", transaction, 600);
+    if (!(await save("starting", transaction, 600, active))) return refused(409);
     after(async () => {
       await Promise.allSettled(
         pendingRevocations().map(async (pending) => {
