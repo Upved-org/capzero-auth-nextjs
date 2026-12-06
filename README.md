@@ -2,12 +2,14 @@
 
 Sign a customer into a Next.js App Router application and call its protected API. The browser holds one opaque session cookie. The server stores the OpenID Connect tokens and checks the access token with CapZero on every request to the account page or API.
 
+[Open the CapZero Auth quickstart](https://docs.capzero.ai/auth/nextjs/)
+
 ## Run it
 
 1. Install Node.js 24 or later and run `npm ci`.
-2. In your workspace, open **CapZero Auth → Applications** and connect a development application. Register the callback `https://localhost:3000/callback`, API resource `https://localhost:3000/api/me` and sign-out return `https://localhost:3000/signed-out`.
+2. In your workspace, open **Auth → Developer → Application settings** and connect a **Development** application. Register the callback `https://localhost:3000/callback`, API resource `https://localhost:3000/api/me` and sign-out return `https://localhost:3000/signed-out`.
 3. Copy `.env.example` to `.env.local`. Copy the issuer, client ID and API resource from the application. Confirm the API credential handoff using your workspace MFA session. Put the credential ID and revealed value in the two server-only variables. Keep these values out of source control and browser bundles.
-4. In **Customers**, invite an inbox you control. Run `npm run dev`. Next.js starts a local HTTPS server. On first use, follow the local development certificate prompt. Open the exact origin `https://localhost:3000`.
+4. In **Users → All users**, invite an inbox you control. Run `npm run dev`. Next.js starts a local HTTPS server. On first use, follow the local development certificate prompt. Open the exact origin `https://localhost:3000`.
 5. Select **Sign in**, enter the invited email and redeem the code. Open **Call the protected API**. Its JSON response contains your customer’s subject ID.
 
 If access was revoked, choose **Sign in again** on the denial page to start a fresh hosted sign-in. A temporary verification outage leaves the existing session available for retry.
